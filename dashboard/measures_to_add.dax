@@ -1,0 +1,125 @@
+// =====================================================================================
+// HW7: measures to add to ICE12.pbix (save the result as dashboard/hw07.pbix)
+// Put every measure in the _Measures table. The definitions are copied from hw06/powerbi/measures.md,
+// so the Part D reconciliation can reuse the pandas twins in hw06/scripts/01_reconcile_measures.py.
+// Already in ICE12.pbix and kept as they are: Total Fees, Net Flows ([Deposit] - [Withdraws]), Ending AUM.
+// =====================================================================================
+
+// ---- 1. Measures from the HW6 library -------------------------------------------------
+
+Ending Clients =
+CALCULATE (
+    DISTINCTCOUNT ( fact_portfolio_snapshot[client_id] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+)                                                                    // format #,0
+
+Avg AUM per Client = DIVIDE ( [Ending AUM], [Ending Clients] )       // $#,0
+
+Ending AUM LY = CALCULATE ( [Ending AUM], SAMEPERIODLASTYEAR ( dim_date[date] ) )   // $#,0
+
+AUM YoY % = DIVIDE ( [Ending AUM] - [Ending AUM LY], [Ending AUM LY] )               // 0.0%
+
+Fee Yield (bps) = DIVIDE ( [Total Fees] * 12 * 10000, SUM ( fact_portfolio_snapshot[aum] ) )   // 0.0
+
+Organic Growth Rate = DIVIDE ( [Net Flows], [Ending AUM LY] )        // 0.00%
+
+// ICE12.pbix already has an AUM-Weighted Alpha, but it weights EVERY snapshot in the period and keeps
+// suspect returns. REPLACE its expression with the HW6 version below (last snapshot, suspect rows excluded),
+// which is the version that reconciled in HW6.
+AUM-Weighted Alpha =
+VAR LastSnapshot =
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+RETURN
+    CALCULATE (
+        DIVIDE (
+            SUMX ( fact_portfolio_snapshot, fact_portfolio_snapshot[aum] * fact_portfolio_snapshot[active_alpha_ytd] ),
+            SUM ( fact_portfolio_snapshot[aum] )
+        ),
+        LastSnapshot,
+        fact_portfolio_snapshot[is_return_suspect] = 0
+    )                                                                // 0.00%
+
+Alpha Signal =
+VAR a = [AUM-Weighted Alpha]
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( a ), BLANK (), a >= 0.02, "Outperforming", a <= -0.02, "Lagging", "In line" )
+
+Top 10 Client Share =
+VAR Top10 = TOPN ( 10, VALUES ( dim_client[client_id] ), [Ending AUM], DESC )
+RETURN DIVIDE ( CALCULATE ( [Ending AUM], Top10 ), [Ending AUM] )   // 0.0%
+
+// ---- 2. New in HW7 ----------------------------------------------------------------------
+
+// Required by the assignment. A residual: performance + fees debited + dividends/other cash + departed balances.
+Market Change = ( [Ending AUM] - [Ending AUM LY] ) - [Net Flows]     // $#,0
+
+// Helper measures for tooltips and the insight title.
+AUM Change = [Ending AUM] - [Ending AUM LY]                          // $#,0
+Net Flows Share of Growth = DIVIDE ( [Net Flows], [AUM Change] )      // 0.0%  (not meaningful when AUM Change <= 0)
+
+// ---- 3. Waterfall support (Page 1, V1) --------------------------------------------------
+// Home > Enter data, table name "Growth Component", NOT related to any other table:
+//     Component      | Sort
+//     Net Flows      | 1
+//     Market Change  | 2
+// Sort the Component column by Sort (Column tools > Sort by column).
+Growth Component Value =
+SWITCH (
+    SELECTEDVALUE ( 'Growth Component'[Component] ),
+    "Net Flows", [Net Flows],
+    "Market Change", [Market Change]
+)   // the waterfall's automatic Total bar then equals [AUM Change]
+
+// Page 2 table: add a calculated column on dim_client so the top-10 table shows names
+// Client = dim_client[first_name] & " " & dim_client[last_name]
+
+// ---- 4. Page 2 dynamic subtitle (SELECTEDVALUE) ------------------------------------------
+Segment Subtitle =
+VAR t = SELECTEDVALUE ( dim_client[client_tier], "All tiers" )
+VAR r = SELECTEDVALUE ( dim_advisor[region], "all regions" )
+VAR y = SELECTEDVALUE ( dim_date[year], "all years" )
+RETURN "Segment detail: " & t & " clients, " & r & ", " & y
+
+// ---- 5. Claude-assisted formatting measure: CLAUDE'S DRAFT (see design_plan.md, section 6) -----
+// Dynamic insight title for Page 1. Test it with 2024, 2022 (AUM fell) and 2020 (no prior year).
+Growth Title (Claude draft) =
+VAR yr = SELECTEDVALUE ( dim_date[year] )
+VAR chg = [AUM Change]
+VAR nf = [Net Flows]
+VAR mc = [Market Change]
+VAR mktShare = DIVIDE ( mc, chg )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( yr ), "Select one year to see where AUM growth came from",
+        ISBLANK ( [Ending AUM LY] ), yr & ": no prior year in the data, so growth cannot be split",
+        chg < 0,
+            "AUM fell " & FORMAT ( -chg / 1e9, "$0.00" ) & "B in " & yr & ": markets cost "
+                & FORMAT ( -mc / 1e9, "$0.00" ) & "B while net flows added " & FORMAT ( nf / 1e6, "$0" ) & "M",
+        mktShare >= 0.5,
+            "Markets, not new money, drove " & yr & " growth: " & FORMAT ( mktShare, "0%" ) & " of the "
+                & FORMAT ( chg / 1e9, "$0.00" ) & "B increase",
+        "New money drove " & yr & " growth: net flows were " & FORMAT ( 1 - mktShare, "0%" ) & " of the "
+            & FORMAT ( chg / 1e9, "$0.00" ) & "B increase"
+    )
+
+// ---- 6. Dynamic alt text (Format > General > Alt text > fx), one per visual -----------------
+Alt Text Waterfall =
+"Waterfall of " & SELECTEDVALUE ( dim_date[year] ) & " AUM change: net flows " & FORMAT ( [Net Flows], "$#,0" )
+    & ", market change " & FORMAT ( [Market Change], "$#,0" ) & ", total change " & FORMAT ( [AUM Change], "$#,0" ) & "."
+
+Alt Text Tier Split =
+"Stacked bars of net flows and market change by client tier for " & SELECTEDVALUE ( dim_date[year] ) & ". "
+    & CONCATENATEX (
+        VALUES ( dim_client[client_tier] ),
+        dim_client[client_tier] & ": net flows " & FORMAT ( [Net Flows], "$#,0" ) & ", market change " & FORMAT ( [Market Change], "$#,0" ),
+        "; ", [AUM Change], DESC
+    ) & "."
+
+Alt Text Region Split =
+"Stacked bars of net flows and market change by region for " & SELECTEDVALUE ( dim_date[year] ) & ". "
+    & CONCATENATEX (
+        VALUES ( dim_advisor[region] ),
+        dim_advisor[region] & ": net flows " & FORMAT ( [Net Flows], "$#,0" ) & ", market change " & FORMAT ( [Market Change], "$#,0" ),
+        "; ", [AUM Change], DESC
+    ) & "."
