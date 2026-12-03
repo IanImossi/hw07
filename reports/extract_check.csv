@@ -1,0 +1,5 @@
+extract_column,powerbi_measure,extract_2024_total,powerbi_value,abs_diff,match
+ending_aum,Ending AUM,12729572078.86,12729572078.859997,3.814697265625e-06,True
+ending_aum_ly,Ending AUM LY,10644971737.0,10644971737.000006,5.7220458984375e-06,True
+net_flows,Net Flows,77513055.26,77513055.25999999,1.4901161193847656e-08,True
+market_change,Market Change,2007087286.6000001,2007087286.599991,9.059906005859375e-06,True

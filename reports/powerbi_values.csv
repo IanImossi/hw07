@@ -1,0 +1,103 @@
+[slice]	[measure]	[value]	[text]
+Page 1 | Firm 2020	AUM Change		
+Page 1 | Firm 2020	AUM YoY %		
+Page 1 | Firm 2020	Ending AUM	8130190789.37	
+Page 1 | Firm 2020	Ending AUM LY		
+Page 1 | Firm 2020	Market Change		
+Page 1 | Firm 2020	Net Flows	46436725	
+Page 1 | Firm 2020	Organic Growth Rate		
+Page 1 | Firm 2022	AUM Change	-702142662.5800056	
+Page 1 | Firm 2022	AUM YoY %	-0.07014200632004228	
+Page 1 | Firm 2022	Ending AUM	9308159286.53	
+Page 1 | Firm 2022	Ending AUM LY	10010301949.110006	
+Page 1 | Firm 2022	Market Change	-777716973.4100056	
+Page 1 | Firm 2022	Net Flows	75574310.82999998	
+Page 1 | Firm 2022	Organic Growth Rate	0.007549653468417017	
+Page 1 | Firm 2024	AUM Change	2084600341.859991	
+Page 1 | Firm 2024	AUM YoY %	0.19582957976434034	
+Page 1 | Firm 2024	Ending AUM	12729572078.859997	
+Page 1 | Firm 2024	Ending AUM LY	10644971737.000006	
+Page 1 | Firm 2024	Market Change	2007087286.599991	
+Page 1 | Firm 2024	Net Flows	77513055.25999999	
+Page 1 | Firm 2024	Organic Growth Rate	0.0072816590945543385	
+Page 1 region bar | Mid-Atlantic 2024	AUM Change	620983194.54	
+Page 1 region bar | Mid-Atlantic 2024	Market Change	598795967.5799999	
+Page 1 region bar | Mid-Atlantic 2024	Net Flows	22187226.96000001	
+Page 1 region bar | Midwest 2024	AUM Change	60460851.31000012	
+Page 1 region bar | Midwest 2024	Market Change	58661621.61000012	
+Page 1 region bar | Midwest 2024	Net Flows	1799229.6999999993	
+Page 1 region bar | Northeast 2024	AUM Change	735281889.54	
+Page 1 region bar | Northeast 2024	Market Change	703081496.0999999	
+Page 1 region bar | Northeast 2024	Net Flows	32200393.440000013	
+Page 1 region bar | Southeast 2024	AUM Change	496043396.4699998	
+Page 1 region bar | Southeast 2024	Market Change	479273300.2899998	
+Page 1 region bar | Southeast 2024	Net Flows	16770096.179999992	
+Page 1 region bar | West 2024	AUM Change	171831010	
+Page 1 region bar | West 2024	Market Change	167274901.02	
+Page 1 region bar | West 2024	Net Flows	4556108.98	
+Page 1 tier bar | HNW 2024	AUM Change	418367003.91000104	
+Page 1 tier bar | HNW 2024	AUM YoY %	0.19640221991798676	
+Page 1 tier bar | HNW 2024	Market Change	393139597.65000105	
+Page 1 tier bar | HNW 2024	Net Flows	25227406.260000005	
+Page 1 tier bar | HNW 2024	Net Flows Share of Growth	0.06029970342839684	
+Page 1 tier bar | HNW 2024	Organic Growth Rate	0.011842995613733377	
+Page 1 tier bar | Retail 2024	AUM Change	85656849.21999997	
+Page 1 tier bar | Retail 2024	AUM YoY %	0.19128557741552382	
+Page 1 tier bar | Retail 2024	Market Change	41472801.609999985	
+Page 1 tier bar | Retail 2024	Net Flows	44184047.609999985	
+Page 1 tier bar | Retail 2024	Net Flows Share of Growth	0.5158262066880167	
+Page 1 tier bar | Retail 2024	Organic Growth Rate	0.0986701137923766	
+Page 1 tier bar | UHNW 2024	AUM Change	1580576488.7299995	
+Page 1 tier bar | UHNW 2024	AUM YoY %	0.19593060498599493	
+Page 1 tier bar | UHNW 2024	Market Change	1572474887.3399994	
+Page 1 tier bar | UHNW 2024	Net Flows	8101601.390000001	
+Page 1 tier bar | UHNW 2024	Net Flows Share of Growth	0.005125725611994693	
+Page 1 tier bar | UHNW 2024	Organic Growth Rate	0.0010042865201503293	
+Page 2 KPI | HNW 2024	Alpha Signal		In line
+Page 2 KPI | HNW 2024	AUM-Weighted Alpha	0.013988042826855621	
+Page 2 KPI | HNW 2024	Avg AUM per Client	3709637.7792285313	
+Page 2 KPI | HNW 2024	Ending AUM	2548521154.330001	
+Page 2 KPI | HNW 2024	Ending Clients	687	
+Page 2 KPI | HNW 2024	Fee Yield (bps)	61.38571957940255	
+Page 2 KPI | Retail 2024	Alpha Signal		Outperforming
+Page 2 KPI | Retail 2024	AUM-Weighted Alpha	0.024041008923824755	
+Page 2 KPI | Retail 2024	Avg AUM per Client	382677.5451147775	
+Page 2 KPI | Retail 2024	Ending AUM	533452497.88999987	
+Page 2 KPI | Retail 2024	Ending Clients	1394	
+Page 2 KPI | Retail 2024	Fee Yield (bps)	82.81053646543555	
+Page 2 KPI | UHNW 2024	Alpha Signal		In line
+Page 2 KPI | UHNW 2024	AUM-Weighted Alpha	0.014096625252727844	
+Page 2 KPI | UHNW 2024	Avg AUM per Client	39539337.81409836	
+Page 2 KPI | UHNW 2024	Ending AUM	9647598426.64	
+Page 2 KPI | UHNW 2024	Ending Clients	244	
+Page 2 KPI | UHNW 2024	Fee Yield (bps)	36.14221284927199	
+Page 2 top 10 | UHNW 2024 | Amber Sanchez (1001)	AUM YoY %	0.2180971240824617	
+Page 2 top 10 | UHNW 2024 | Amber Sanchez (1001)	AUM-Weighted Alpha	0.026588999999999998	
+Page 2 top 10 | UHNW 2024 | Amber Sanchez (1001)	Ending AUM	82386642.91	
+Page 2 top 10 | UHNW 2024 | Devin Green (1331)	AUM YoY %	0.19986019259923662	
+Page 2 top 10 | UHNW 2024 | Devin Green (1331)	AUM-Weighted Alpha	0.008352	
+Page 2 top 10 | UHNW 2024 | Devin Green (1331)	Ending AUM	79236752.47	
+Page 2 top 10 | UHNW 2024 | John Hamilton (2183)	AUM YoY %	0.19553497244061033	
+Page 2 top 10 | UHNW 2024 | John Hamilton (2183)	AUM-Weighted Alpha	0.004027	
+Page 2 top 10 | UHNW 2024 | John Hamilton (2183)	Ending AUM	78058859.94	
+Page 2 top 10 | UHNW 2024 | Kelly Bridges (1885)	AUM YoY %	0.22049754038008096	
+Page 2 top 10 | UHNW 2024 | Kelly Bridges (1885)	AUM-Weighted Alpha	0.028989	
+Page 2 top 10 | UHNW 2024 | Kelly Bridges (1885)	Ending AUM	77750551.83	
+Page 2 top 10 | UHNW 2024 | Michaela Martinez (1855)	AUM YoY %	0.21079953666541965	
+Page 2 top 10 | UHNW 2024 | Michaela Martinez (1855)	AUM-Weighted Alpha	0.019291	
+Page 2 top 10 | UHNW 2024 | Michaela Martinez (1855)	Ending AUM	77214969.9	
+Page 2 top 10 | UHNW 2024 | Nathaniel Quinn (679)	AUM YoY %	0.25486661181425074	
+Page 2 top 10 | UHNW 2024 | Nathaniel Quinn (679)	AUM-Weighted Alpha	0.03488	
+Page 2 top 10 | UHNW 2024 | Nathaniel Quinn (679)	Ending AUM	77316464.97	
+Page 2 top 10 | UHNW 2024 | Philip Ellis (2361)	AUM YoY %	0.23914332995647586	
+Page 2 top 10 | UHNW 2024 | Philip Ellis (2361)	AUM-Weighted Alpha	0.019157	
+Page 2 top 10 | UHNW 2024 | Philip Ellis (2361)	Ending AUM	80623907.28	
+Page 2 top 10 | UHNW 2024 | Ronald Willis (2281)	AUM YoY %	0.20796354637623013	
+Page 2 top 10 | UHNW 2024 | Ronald Willis (2281)	AUM-Weighted Alpha	0.016455	
+Page 2 top 10 | UHNW 2024 | Ronald Willis (2281)	Ending AUM	79087869.65	
+Page 2 top 10 | UHNW 2024 | Terri Ward (796)	AUM YoY %	0.24223509174003344	
+Page 2 top 10 | UHNW 2024 | Terri Ward (796)	AUM-Weighted Alpha	0.022248	
+Page 2 top 10 | UHNW 2024 | Terri Ward (796)	Ending AUM	74424366.68	
+Page 2 top 10 | UHNW 2024 | Tracy Smith (1245)	AUM YoY %	0.21288709642727136	
+Page 2 top 10 | UHNW 2024 | Tracy Smith (1245)	AUM-Weighted Alpha	-0.0070999999999999995	
+Page 2 top 10 | UHNW 2024 | Tracy Smith (1245)	Ending AUM	77904633.86	

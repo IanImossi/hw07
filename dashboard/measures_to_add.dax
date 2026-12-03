@@ -51,10 +51,12 @@ RETURN DIVIDE ( CALCULATE ( [Ending AUM], Top10 ), [Ending AUM] )   // 0.0%
 // ---- 2. New in HW7 ----------------------------------------------------------------------
 
 // Required by the assignment. A residual: performance + fees debited + dividends/other cash + departed balances.
-Market Change = ( [Ending AUM] - [Ending AUM LY] ) - [Net Flows]     // $#,0
+// Blank when there is no prior year (2020). Without the IF, 2020 shows the whole $8.08B balance as "market change".
+Market Change =
+IF ( ISBLANK ( [Ending AUM LY] ), BLANK (), ( [Ending AUM] - [Ending AUM LY] ) - [Net Flows] )   // $#,0
 
 // Helper measures for tooltips and the insight title.
-AUM Change = [Ending AUM] - [Ending AUM LY]                          // $#,0
+AUM Change = IF ( ISBLANK ( [Ending AUM LY] ), BLANK (), [Ending AUM] - [Ending AUM LY] )   // $#,0
 Net Flows Share of Growth = DIVIDE ( [Net Flows], [AUM Change] )      // 0.0%  (not meaningful when AUM Change <= 0)
 
 // ---- 3. Waterfall support (Page 1, V1) --------------------------------------------------

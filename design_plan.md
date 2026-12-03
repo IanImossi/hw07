@@ -154,8 +154,52 @@ RETURN
 
 **Expected output for 2024:** "Markets, not new money, drove 2024 growth: 96% of the $2.08B increase."
 
-**Things to test in Power BI before finalizing:** 2024, 2022 (AUM fell), 2020 (no prior year), and a risk-profile filter applied.
+**Where it's used:** the dynamic title of the Page 1 waterfall (General → Title → Text → fx → Field value).
 
-**My final DAX:** *To complete after building Page 1: paste the measure as it is in `hw07.pbix`.*
+**How I tested it:** I switched the year slicer between 2024, 2022 and 2020 and read the title against the KPI tables and the waterfall each time.
 
-**What I changed and why:** *To complete after building Page 1. Record each edit to Claude's draft, for example wording, rounding, or a case the draft got wrong when tested.*
+| Year | Title shown in Power BI | Correct? |
+|---|---|---|
+| 2024 | Markets, not new money, drove 2024 growth: 96% of the $2.08B increase | Yes. Market change $2,007.1M ÷ AUM change $2,084.6M = 96% |
+| 2022 | AUM fell $0.70B in 2022: markets cost $0.78B while net flows added $76M | Yes. All three numbers match the waterfall and the KPIs |
+| 2020 | 2020: no prior year in the data, so growth cannot be split | Yes |
+
+**My final DAX:** the title measure itself needed no changes, so it keeps its name `Growth Title (Claude draft)` in `hw07.pbix`. The fixes were in two measures it depends on (below).
+
+```DAX
+Growth Title (Claude draft) =
+VAR yr = SELECTEDVALUE ( dim_date[year] )
+VAR chg = [AUM Change]
+VAR nf = [Net Flows]
+VAR mc = [Market Change]
+VAR mktShare = DIVIDE ( mc, chg )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( yr ), "Select one year to see where AUM growth came from",
+        ISBLANK ( [Ending AUM LY] ), yr & ": no prior year in the data, so growth cannot be split",
+        chg < 0,
+            "AUM fell " & FORMAT ( -chg / 1e9, "$0.00" ) & "B in " & yr & ": markets cost "
+                & FORMAT ( -mc / 1e9, "$0.00" ) & "B while net flows added " & FORMAT ( nf / 1e6, "$0" ) & "M",
+        mktShare >= 0.5,
+            "Markets, not new money, drove " & yr & " growth: " & FORMAT ( mktShare, "0%" ) & " of the "
+                & FORMAT ( chg / 1e9, "$0.00" ) & "B increase",
+        "New money drove " & yr & " growth: net flows were " & FORMAT ( 1 - mktShare, "0%" ) & " of the "
+            & FORMAT ( chg / 1e9, "$0.00" ) & "B increase"
+    )
+```
+
+```DAX
+Market Change =
+IF ( ISBLANK ( [Ending AUM LY] ), BLANK (), ( [Ending AUM] - [Ending AUM LY] ) - [Net Flows] )
+
+AUM Change =
+IF ( ISBLANK ( [Ending AUM LY] ), BLANK (), [Ending AUM] - [Ending AUM LY] )
+```
+
+**What I changed and why:**
+
+1. **Made Market Change and AUM Change blank when there is no prior year.** Claude's draft title handled 2020 correctly: its `ISBLANK([Ending AUM LY])` branch printed the "no prior year" message. But testing 2020 showed that the measures it depends on did not. `Market Change` treated the blank prior-year balance as zero and reported the entire $8.08B balance as "market change". That wrong number appeared on the Market Change KPI, the waterfall ($8,083.8M) and both bar charts (UHNW $6.14bn). Wrapping both measures in `IF(ISBLANK([Ending AUM LY]), BLANK(), …)` makes 2020 show blank everywhere, which matches `data/growth_extract.csv`, where 2020 `market_change` is blank. The 2022 and 2024 values did not change.
+2. **Removed hard-coded years from the KPI labels.** The same tests showed "Ending AUM (2024)" and "vs 2023" in the KPI table even with 2022 or 2020 selected. I renamed them "Ending AUM" and "vs prior year" so they're right for any year. The dynamic title already says which year is shown.
+3. **Kept the title text as Claude wrote it.** The wording leads with the finding, and the 0.5 threshold sends 2024 to the "markets" sentence and would send a flow-driven year to the "new money" sentence. The 2022 branch shows that a negative year doesn't produce a nonsense percentage (−0.78 ÷ −0.70 would be 111%).
+4. **Known limitation, not changed:** the two bar-chart titles ("UHNW added the most AUM, almost all from markets", "Northeast added most AUM; Midwest the least") are static text written for 2024, the saved view. In 2022 UHNW lost the most AUM, so those titles would be wrong. I left them static because the report is delivered on 2024 and the dynamic waterfall title carries the headline for any year. Making them dynamic is a candidate change for Part E.
